@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riyad Auto Prestige</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700;900&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--red:#C8102E;
+--gold:#B4975A;
+--blue:#002349;
+--light:#f9f9f9;
+}
+
+html{scroll-behavior:smooth;}
+body{
+margin:0;
+font-family:'Outfit',sans-serif;
+background:var(--light);
+color:var(--blue);
+transition:0.8s;
+}
+
+/* NAV */
+nav{
+background:white;
+padding:15px 5%;
+display:flex;
+justify-content:space-between;
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:4px solid var(--red);
+}
+nav a{
+text-decoration:none;
+color:var(--blue);
+margin:0 10px;
+font-weight:700;
+}
+
+/* HERO */
+.hero{
+height:90vh;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),url("hero.jpg") center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+.hero h1{
+font-family:'Bodoni Moda';
+font-size:4rem;
+margin:0;
+}
+.hero p{
+color:var(--gold);
+letter-spacing:5px;
+}
+
+/* SECTION */
+.section{
+padding:100px 5%;
+text-align:center;
+}
+.section-title{
+font-family:'Bodoni Moda';
+font-size:3rem;
+margin-bottom:60px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+max-width:1200px;
+margin:auto;
+}
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(0,0,0,0.1);
+transition:0.5s;
+}
+.card:hover{
+transform:translateY(-10px);
+}
+.card img{
+width:100%;
+height:350px;
+object-fit:cover;
+}
+.card-body{
+padding:25px;
+}
+.price{
+color:var(--red);
+font-weight:800;
+}
+
+/* ABOUT */
+.about{
+max-width:800px;
+margin:auto;
+font-style:italic;
+color:var(--gold);
+line-height:1.8;
+}
+
+/* VINTAGE */
+#vintage{
+background:#070707;
+color:white;
+padding:120px 5%;
+border-top:10px solid var(--gold);
+}
+#vintage .card{
+background:#151515;
+color:white;
+}
+#vintage .price{
+color:var(--gold);
+}
+
+footer{
+background:black;
+color:white;
+text-align:center;
+padding:60px;
+border-top:4px solid var(--gold);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div><strong>RIYAD AUTO PRESTIGE</strong></div>
+<div>
+<a href="#about">Qui sommes-nous</a>
+<a href="#modern">Moderne</a>
+<a href="#vintage">Héritage</a>
+</div>
+</nav>
+
+<section class="hero">
+<h1>L'ÉLITE À RABAT</h1>
+<p>CONCIERGERIE & LOCATION DE LUXE</p>
+</section>
+
+<section id="about" class="section">
+<h2 class="section-title">Qui sommes-nous</h2>
+<div class="about">
+Nous ne louons pas simplement des véhicules. Nous offrons une signature.
+Chaque trajet devient une expression de prestige.
+</div>
+</section>
+
+<section id="modern" class="section">
+<h2 class="section-title">LUXE MODERNE</h2>
+<div class="grid">
+
+<div class="card">
+<img src="mustang.jpg">
+<div class="card-body">
+<h3>Ford Mustang GT</h3>
+<div class="price">1200 DH / Jour</div>
+</div>
+</div>
+
+<div class="card">
+<img src="bmw.jpg">
+<div class="card-body">
+<h3>BMW M Sport</h3>
+<div class="price">900 DH / Jour</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="vintage">
+<h2 class="section-title">COLLECTION HÉRITAGE</h2>
+<div class="grid">
+
+<div class="card">
+<img src="mercedes140.jpg">
+<div class="card-body">
+<h3>Mercedes W140</h3>
+<div class="price">1500 DH / Jour</div>
+</div>
+</div>
+
+<div class="card">
+<img src="mercedes190.jpg">
+<div class="card-body">
+<h3>Mercedes 190</h3>
+<div class="price">Prestige</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>Hay Riyad, Rabat</p>
+<p>06 28 87 58 55</p>
+</footer>
+
+<!-- AUDIO -->
+<audio id="modernMusic" src="modern-jazz.mp3" loop></audio>
+<audio id="vintageMusic" src="vintage-jazz.mp3" loop></audio>
+
+<script>
+const modernMusic = document.getElementById("modernMusic");
+const vintageMusic = document.getElementById("vintageMusic");
+const vintageSection = document.getElementById("vintage");
+
+document.body.addEventListener("click",()=>{
+modernMusic.play();
+},{once:true});
+
+window.addEventListener("scroll",()=>{
+const pos = vintageSection.getBoundingClientRect().top;
+
+if(pos < window.innerHeight/2){
+modernMusic.pause();
+vintageMusic.play();
+document.body.style.background="#070707";
+document.body.style.color="white";
+}else{
+vintageMusic.pause();
+modernMusic.play();
+document.body.style.background="#f9f9f9";
+document.body.style.color="#002349";
+}
+});
+</script>
+
+</body>
+</html>
